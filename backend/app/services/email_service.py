@@ -76,8 +76,6 @@ def _base_template(content: str, preview_text: str = "") -> str:
     .wrapper {{ max-width:560px; margin:0 auto; padding:32px 16px; }}
     .card {{ background:#1a1a26; border:1px solid rgba(255,255,255,0.08); border-radius:16px; overflow:hidden; }}
     .header {{ background:#12121a; padding:24px 32px; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; gap:12px; }}
-    .logo-box {{ width:36px; height:36px; background:#c8f135; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }}
-    .logo-text {{ font-size:11px; font-weight:800; color:#0a0a0f; }}
     .app-name {{ font-size:18px; font-weight:800; color:#fff; letter-spacing:-0.5px; }}
     .app-sub {{ font-size:11px; color:#64748b; margin-top:1px; }}
     .body {{ padding:32px; }}
@@ -104,7 +102,7 @@ def _base_template(content: str, preview_text: str = "") -> str:
   <div class="wrapper">
     <div class="card">
       <div class="header">
-        <div class="logo-box"><span class="logo-text">AI</span></div>
+        <img src="{settings.FRONTEND_URL}/logo.png" width="36" height="36" alt="HireSense"/>
         <div>
           <div class="app-name">HireSense</div>
           <div class="app-sub">Smart Interview Preparation Platform</div>
