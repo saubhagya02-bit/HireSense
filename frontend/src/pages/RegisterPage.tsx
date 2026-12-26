@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Zap } from "lucide-react";
 import { authAPI } from "../services/api";
 import { useAuthStore } from "../store/authStore";
 import toast from "react-hot-toast";
@@ -42,14 +41,14 @@ export default function RegisterPage() {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 mb-4">
-            <div className="w-10 h-10 bg-volt rounded-xl flex items-center justify-center">
-              <Zap size={20} className="text-white" strokeWidth={2.5} />
-            </div>
+            <img src="/logo.png" alt="" className="w-12 h-12" />
 
             <span className="text-2xl font-bold">HireSense</span>
           </div>
 
-          <h1 className="text-3xl font-bold mb-2 text-white">Start Preparing</h1>
+          <h1 className="text-3xl font-bold mb-2 text-white">
+            Start Preparing
+          </h1>
 
           <p className="text-slate-500">Create your account — it's free</p>
         </div>

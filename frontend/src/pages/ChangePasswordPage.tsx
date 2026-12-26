@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Zap, Lock, Eye, EyeOff, ShieldCheck } from "lucide-react";
+import { Lock, Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { authAPI } from "../services/api";
 import toast from "react-hot-toast";
 
@@ -46,27 +46,20 @@ export default function ChangePasswordPage() {
   return (
     <div className="min-h-screen bg-slate-100 flex items-center justify-center px-4">
       <div className="w-full max-w-md">
-
         {/* Logo */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 mb-4">
-            <div className="w-10 h-10 bg-yellow-400 rounded-xl flex items-center justify-center">
-              <Zap size={20} className="text-slate-900" />
-            </div>
+            <img src="/logo.png" alt="" className="w-12 h-12" />
             <span className="text-2xl font-bold">HireSense</span>
           </div>
 
           <h1 className="text-3xl font-bold mb-2">Change Password</h1>
-          <p className="text-slate-500 text-sm">
-            Update your account password
-          </p>
+          <p className="text-slate-500 text-sm">Update your account password</p>
         </div>
 
         {/* Card */}
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
-
           <form onSubmit={handleSubmit} className="space-y-4">
-
             {/* CURRENT PASSWORD */}
             <div>
               <label className="block text-xs text-slate-400 mb-1.5">

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Zap, Lock, Key, Eye, EyeOff } from "lucide-react";
+import { Lock, Key, Eye, EyeOff } from "lucide-react";
 import { authAPI } from "../services/api";
 import toast from "react-hot-toast";
 
@@ -33,7 +33,7 @@ export default function ResetPasswordPage() {
       navigate("/login");
     } catch (err: any) {
       toast.error(
-        err.response?.data?.detail || "Reset failed. Token may be expired."
+        err.response?.data?.detail || "Reset failed. Token may be expired.",
       );
     } finally {
       setLoading(false);
@@ -43,13 +43,10 @@ export default function ResetPasswordPage() {
   return (
     <div className="min-h-screen bg-ink-950 flex items-center justify-center px-4">
       <div className="w-full max-w-md">
-
         {/* Logo */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 mb-4">
-            <div className="w-10 h-10 bg-volt rounded-xl flex items-center justify-center">
-              <Zap size={20} className="text-white" />
-            </div>
+            <img src="/logo.png" alt="" className="w-12 h-12" />
             <span className="text-2xl font-bold">HireSense</span>
           </div>
 
@@ -58,11 +55,9 @@ export default function ResetPasswordPage() {
             Enter your reset token and new password
           </p>
         </div>
-
         {/* Card */}bg-ink-800
         <div className=" border border-white/10 rounded-2xl p-6 shadow-xl">
           <form onSubmit={handleSubmit} className="space-y-4">
-
             {/* TOKEN */}
             <div>
               <label className="block text-xs text-slate-400 mb-1.5">
@@ -78,9 +73,7 @@ export default function ResetPasswordPage() {
                 <input
                   type="text"
                   value={form.token}
-                  onChange={(e) =>
-                    setForm({ ...form, token: e.target.value })
-                  }
+                  onChange={(e) => setForm({ ...form, token: e.target.value })}
                   className="w-full bg-ink-700 text-white border 10 rounded-xl pl-9 pr-4 py-3 text-sm font-mono placeholder:text-slate-400 focus:border-volt focus:ring-1 focus:ring-volt outline-none"
                   placeholder="Paste your reset token"
                   required
@@ -116,11 +109,7 @@ export default function ResetPasswordPage() {
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
                 >
-                  {showPassword ? (
-                    <EyeOff size={14} />
-                  ) : (
-                    <Eye size={14} />
-                  )}
+                  {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
                 </button>
               </div>
             </div>
@@ -174,7 +163,6 @@ export default function ResetPasswordPage() {
             </button>
           </form>
         </div>
-
         {/* Footer */}
         <p className="text-center text-sm text-slate-500 mt-4">
           <Link to="/login" className="text-volt hover:underline">

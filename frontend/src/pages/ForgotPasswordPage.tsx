@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Zap, Mail, ArrowLeft, Copy, Check } from "lucide-react";
+import { Mail, ArrowLeft, Copy, Check } from "lucide-react";
 import { authAPI } from "../services/api";
 import toast from "react-hot-toast";
 
@@ -39,13 +39,13 @@ export default function ForgotPasswordPage() {
         {/* Logo */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 mb-4">
-            <div className="w-10 h-10 bg-volt rounded-xl flex items-center justify-center">
-              <Zap size={20} className="text-white" />
-            </div>
+            <img src="/logo.png" alt="" className="w-12 h-12" />
             <span className="text-2xl font-bold">HireSense</span>
           </div>
 
-          <h1 className="text-3xl font-bold mb-2 text-white">Forgot password?</h1>
+          <h1 className="text-3xl font-bold mb-2 text-white">
+            Forgot password?
+          </h1>
 
           <p className="text-slate-500 text-sm">
             {step === "form"

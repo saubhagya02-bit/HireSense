@@ -5,7 +5,6 @@ import {
   FileText,
   BarChart3,
   LogOut,
-  Zap,
   Settings,
 } from "lucide-react";
 import { useAuthStore } from "../../store/authStore";
@@ -41,9 +40,7 @@ export default function Layout() {
         {/* Logo */}
         <div className="p-6 border-b border-white/5">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-volt rounded-lg flex items-center justify-center">
-              <Zap size={16} className="text-slate-900" strokeWidth={2.5} />
-            </div>
+            <img src="/logo.png" alt="" className="w-9 h-9" />
 
             <span className="font-bold text-lg tracking-tight text-slate-300">
               HireSense
