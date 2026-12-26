@@ -91,9 +91,9 @@ export default function InterviewSetupPage() {
   };
 
   return (
-    <div className="p-8 max-w-2xl mx-auto animate-fade-up text-white">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-2xl mx-auto animate-fade-up text-white">
       <div className="mb-8">
-        <h1 className="font-display text-3xl font-bold mb-2 text-white">
+        <h1 className="font-display text-2xl sm:text-3xl font-bold mb-2 text-white">
           Set up your interview
         </h1>
         <p className="text-white text-sm">
@@ -120,7 +120,7 @@ export default function InterviewSetupPage() {
           <label className="block text-sm font-display font-semibold mb-3 text-white">
             Interview Type
           </label>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {TYPES.map(({ id, label, icon: Icon, desc }) => {
               const isActive = form.interview_type === id;
               return (
@@ -165,7 +165,7 @@ export default function InterviewSetupPage() {
           <label className="block text-sm font-display font-semibold mb-3 text-white">
             Difficulty
           </label>
-          <div className="flex gap-3">
+          <div className="flex flex-col sm:flex-row gap-3">
             {DIFFICULTIES.map(({ id, label, color }) => (
               <button
                 key={id}
@@ -184,7 +184,7 @@ export default function InterviewSetupPage() {
         </div>
 
         {/* Config row */}
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="card">
             <label className="block text-xs text-white mb-2 font-semibold">
               Target Role

@@ -103,7 +103,9 @@ function DeleteModal({
             <AlertTriangle size={18} className="text-red-400" />
           </div>
           <div>
-            <h3 className="font-display font-700 text-white">Delete session?</h3>
+            <h3 className="font-display font-700 text-white">
+              Delete session?
+            </h3>
             <p className="text-xs text-slate-400 mt-0.5">
               This cannot be undone
             </p>
@@ -219,11 +221,11 @@ export default function DashboardPage() {
         />
       )}
 
-      <div className="p-8 space-y-8 animate-fade-up">
+      <div className="p-4 sm:p-6 lg:p-8 space-y-8 animate-fade-up">
         {/* Header */}
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="font-display text-3xl font-700">
+            <h1 className="font-display text-2xl sm:text-3xl font-700">
               Good to see you,{" "}
               <span className="text-volt">
                 {user?.full_name?.split(" ")[0]}
@@ -245,7 +247,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Stat Cards */}
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
           {statCards.map(({ label, value, icon: Icon, color }) => (
             <div key={label} className="card flex items-center gap-4">
               <div className={`${color} bg-white/5 p-2.5 rounded-xl`}>
@@ -259,9 +261,9 @@ export default function DashboardPage() {
           ))}
         </div>
 
-        <div className="grid grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
           {/* Recent Sessions */}
-          <div className="col-span-2 card">
+          <div className="xl:col-span-2 card min-w-0">
             <div className="flex items-center justify-between mb-5">
               <h2 className="font-display font-700 text-lg">Recent Sessions</h2>
               <Link

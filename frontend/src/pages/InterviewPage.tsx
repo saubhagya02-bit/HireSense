@@ -127,8 +127,7 @@ export default function InterviewPage() {
       toast.error("Type your answer first.");
       return;
     }
-    const started =
-      questionStartRef.current[currentQuestion.id] ?? Date.now();
+    const started = questionStartRef.current[currentQuestion.id] ?? Date.now();
     const seconds = Math.max((Date.now() - started) / 1000, 1);
 
     const ok = await submitAnswer(typedText.trim(), seconds, "typed");
@@ -171,9 +170,9 @@ export default function InterviewPage() {
   const allAnswered = answeredCount === totalQ;
 
   return (
-    <div className="h-full flex flex-col p-6">
+    <div className="min-h-full lg:h-full flex flex-col p-4 sm:p-6">
       {/* Header bar */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
           <h1 className="font-display font-700 text-lg text-white">
             {session.title}
@@ -202,9 +201,9 @@ export default function InterviewPage() {
         />
       </div>
 
-      <div className="flex gap-6 flex-1 min-h-0">
+      <div className="flex flex-col lg:flex-row gap-4 lg:gap-6 flex-1 lg:min-h-0">
         {/* Question sidebar */}
-        <div className="w-48 flex-shrink-0 space-y-1.5">
+        <div className="flex gap-2 overflow-x-auto flex-shrink-0 lg:block lg:w-48 lg:space-y-1.5">
           {session.questions.map((q: any, i: number) => (
             <button
               key={q.id}
@@ -213,7 +212,7 @@ export default function InterviewPage() {
                 resetVoice();
               }}
               className={clsx(
-                "w-full text-left px-3 py-2.5 rounded-xl text-xs transition-all",
+                "flex-shrink-0 lg:w-full text-left px-3 py-2.5 rounded-xl text-xs transition-all",
                 i === currentIdx
                   ? "bg-volt/20 text-white border border-volt/40"
                   : answers[q.id]
@@ -276,8 +275,8 @@ export default function InterviewPage() {
               </div>
 
               {/* Answer area */}
-              <div className="card flex-1 flex flex-col min-h-0">
-                <div className="flex items-center justify-between mb-3">
+              <div className="card flex-1 flex flex-col min-h-[420px] lg:min-h-0">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <p className="text-xs text-slate-400">Your answer</p>
 
                   <div className="flex items-center gap-3">
@@ -383,7 +382,7 @@ export default function InterviewPage() {
                 )}
 
                 {/* Controls */}
-                <div className="flex items-center gap-3 mt-4 pt-4 border-t border-white/5">
+                <div className="flex flex-wrap items-center gap-3 mt-4 pt-4 border-t border-white/5">
                   {!isAnswered ? (
                     mode === "speak" ? (
                       <>
@@ -447,8 +446,8 @@ export default function InterviewPage() {
                         )}
 
                         <span className="text-xs text-slate-500">
-                          {wordCount} word{wordCount !== 1 ? "s" : ""} · Ctrl+Enter
-                          to submit
+                          {wordCount} word{wordCount !== 1 ? "s" : ""} ·
+                          Ctrl+Enter to submit
                         </span>
                       </>
                     )

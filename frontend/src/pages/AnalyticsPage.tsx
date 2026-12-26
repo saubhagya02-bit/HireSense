@@ -60,16 +60,18 @@ export default function AnalyticsPage() {
     })) ?? [];
 
   return (
-    <div className="p-8 animate-fade-up space-y-6">
+    <div className="p-4 sm:p-6 lg:p-8 animate-fade-up space-y-6">
       <div>
-        <h1 className="font-display text-3xl font-700 mb-2">Analytics</h1>
+        <h1 className="font-display text-2xl sm:text-3xl font-700 mb-2">
+          Analytics
+        </h1>
         <p className="text-slate-400 text-sm">
           Track your progress and identify improvement areas
         </p>
       </div>
 
       {/* Stat row */}
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
         {[
           {
             label: "Sessions Done",
@@ -110,9 +112,9 @@ export default function AnalyticsPage() {
         ))}
       </div>
 
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         {/* Score Trend */}
-        <div className="card">
+        <div className="card min-w-0">
           <h2 className="font-display font-700 mb-5">Score Trend</h2>
           {trendData.length > 1 ? (
             <ResponsiveContainer width="100%" height={220}>
@@ -126,7 +128,7 @@ export default function AnalyticsPage() {
                   tick={{
                     fill: "#64748b",
                     fontSize: 10,
-                    fontFamily:"Inter",
+                    fontFamily: "Inter",
                   }}
                   axisLine={false}
                   tickLine={false}
@@ -157,7 +159,7 @@ export default function AnalyticsPage() {
         </div>
 
         {/* Interview Type Breakdown */}
-        <div className="card">
+        <div className="card min-w-0">
           <h2 className="font-display font-700 mb-5">By Interview Type</h2>
           {skillData.length > 0 ? (
             <ResponsiveContainer width="100%" height={220}>
@@ -201,9 +203,9 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Areas */}
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         {summary?.strong_areas?.length > 0 && (
-          <div className="card">
+          <div className="card min-w-0">
             <h3 className="font-display font-700 mb-4 text-green-400">
               ✓ Strong Areas
             </h3>
@@ -221,7 +223,7 @@ export default function AnalyticsPage() {
         )}
 
         {summary?.weak_areas?.length > 0 && (
-          <div className="card">
+          <div className="card min-w-0">
             <h3 className="font-display font-700 mb-4 text-orange-400">
               ⚡ Focus Areas
             </h3>
@@ -241,14 +243,14 @@ export default function AnalyticsPage() {
 
       {/* All sessions table */}
       {summary?.recent_sessions?.length > 0 && (
-        <div className="card">
+        <div className="card min-w-0">
           <h2 className="font-display font-700 mb-4">All Sessions</h2>
           <div className="space-y-2">
             {summary.recent_sessions.map((s: any) => (
               <Link
                 key={s.id}
                 to={`/interview/${s.id}/results`}
-                className="flex items-center justify-between p-4 bg-ink-700 rounded-xl hover:bg-ink-600 transition-colors"
+                className="flex flex-wrap items-center justify-between gap-3 p-4 bg-ink-700 rounded-xl hover:bg-ink-600 transition-colors"
               >
                 <div>
                   <p className="text-sm font-body font-medium text-white">

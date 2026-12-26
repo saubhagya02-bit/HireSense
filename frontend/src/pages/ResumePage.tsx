@@ -200,9 +200,9 @@ export default function ResumePage() {
         />
       )}
 
-      <div className="p-8 animate-fade-up">
+      <div className="p-4 sm:p-6 lg:p-8 animate-fade-up">
         <div className="mb-8">
-          <h1 className="font-display text-3xl font-700 mb-2">
+          <h1 className="font-display text-2xl sm:text-3xl font-700 mb-2">
             Resume Analysis
           </h1>
           <p className="text-slate-400 text-sm">
@@ -210,14 +210,14 @@ export default function ResumePage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Left — Upload + List */}
           <div className="space-y-4">
             {/* Dropzone */}
             <div
               {...getRootProps()}
               className={clsx(
-                "border-2 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-all",
+                "border-2 border-dashed rounded-2xl p-4 sm:p-6 lg:p-8 text-center cursor-pointer transition-all",
                 isDragActive
                   ? "border-volt bg-volt/5"
                   : uploading
@@ -330,12 +330,12 @@ export default function ResumePage() {
           </div>
 
           {/* Right — Analysis Panel */}
-          <div className="col-span-2">
+          <div className="lg:col-span-2 min-w-0">
             {selected ? (
               <div className="space-y-4">
                 {/* Header card */}
                 <div className="card">
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 bg-volt/10 border border-volt/20 rounded-xl flex items-center justify-center flex-shrink-0">
                         <FileText size={18} className="text-volt" />
@@ -422,7 +422,7 @@ export default function ResumePage() {
                   </div>
                 )}
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Experience */}
                   {selected.experience?.length > 0 && (
                     <div className="card">

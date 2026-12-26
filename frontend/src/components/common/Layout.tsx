@@ -36,32 +36,34 @@ export default function Layout() {
   return (
     <div className="flex h-screen overflow-hidden">
       {/* Sidebar */}
-      <aside className="w-64 flex-shrink-0 bg-slate-900 border-r border-white/5 flex flex-col">
+      <aside className="w-16 lg:w-64 flex-shrink-0 bg-slate-900 border-r border-white/5 flex flex-col">
         {/* Logo */}
-        <div className="p-6 border-b border-white/5">
-          <div className="flex items-center gap-2">
+        <div className="px-3 py-4 lg:p-6 border-b border-white/5">
+          <div className="flex items-center justify-center lg:justify-start gap-2">
             <img src="/logo.png" alt="" className="w-9 h-9" />
 
-            <span className="font-bold text-lg tracking-tight text-slate-300">
+            <span className="hidden lg:inline font-bold text-lg tracking-tight text-slate-300">
               HireSense
             </span>
           </div>
 
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="hidden lg:block text-xs text-slate-400 mt-1">
             Smart Interview Platform
           </p>
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 p-4 space-y-1">
+        <nav className="flex-1 p-2 lg:p-4 space-y-1">
           {navItems.map(({ to, icon: Icon, label }) => (
             <NavLink
               key={to}
               to={to}
+              title={label}
+              aria-label={label}
               end={to === "/"}
               className={({ isActive }) =>
                 clsx(
-                  "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-200",
+                  "flex items-center justify-center lg:justify-start gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-200",
                   isActive
                     ? "bg-volt/15 text-volt-light border border-volt/30"
                     : "text-slate-400 hover:text-white hover:bg-white/5",
@@ -69,17 +71,19 @@ export default function Layout() {
               }
             >
               <Icon size={16} />
-              {label}
+              <span className="hidden lg:inline">{label}</span>
             </NavLink>
           ))}
         </nav>
 
         {/* User area */}
-        <div className="p-4 border-t border-white/5 space-y-1">
+        <div className="p-2 lg:p-4 border-t border-white/5 space-y-1">
           {/* Avatar button → Settings */}
           <button
             onClick={() => navigate("/settings")}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 transition-all group border border-transparent hover:border-white/8"
+            title="Settings"
+            aria-label="Settings"
+            className="w-full flex items-center justify-center lg:justify-start gap-3 lg:px-3 py-2.5 rounded-xl hover:bg-white/5 transition-all group border border-transparent hover:border-white/8"
           >
             {/* Avatar circle */}
             <div className="w-9 h-9 rounded-xl bg-volt/20 border border-volt/30 flex items-center justify-center flex-shrink-0 group-hover:border-volt/50 transition-colors">
@@ -87,7 +91,7 @@ export default function Layout() {
                 {initials}
               </span>
             </div>
-            <div className="flex-1 min-w-0 text-left">
+            <div className="hidden lg:block flex-1 min-w-0 text-left">
               <p className="text-sm font-body text-white truncate">
                 {user?.full_name}
               </p>
@@ -97,22 +101,24 @@ export default function Layout() {
             </div>
             <Settings
               size={13}
-              className="text-slate-500 group-hover:text-slate-300 flex-shrink-0 transition-colors"
+              className="hidden lg:block text-slate-500 group-hover:text-slate-300 flex-shrink-0 transition-colors"
             />
           </button>
 
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-slate-400 hover:text-white hover:bg-white/5 transition-all border border-transparent"
+            title="Sign out"
+            aria-label="Sign out"
+            className="w-full flex items-center justify-center lg:justify-start gap-3 px-3 py-2 rounded-xl text-sm text-slate-400 hover:text-white hover:bg-white/5 transition-all border border-transparent"
           >
             <LogOut size={16} />
-            Sign out
+            <span className="hidden lg:inline">Sign out</span>
           </button>
         </div>
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 overflow-y-auto">
+      <main className="flex-1 min-w-0 overflow-y-auto">
         <Outlet />
       </main>
     </div>

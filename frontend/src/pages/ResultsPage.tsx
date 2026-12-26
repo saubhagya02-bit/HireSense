@@ -106,7 +106,7 @@ export default function ResultsPage() {
   ].map((d) => ({ ...d, A: Math.round(d.A) }));
 
   return (
-    <div className="p-8 max-w-4xl mx-auto animate-fade-up space-y-6">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto animate-fade-up space-y-6">
       {/* Header */}
       <div>
         <Link
@@ -115,9 +115,9 @@ export default function ResultsPage() {
         >
           <ArrowLeft size={14} /> Back to dashboard
         </Link>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="font-display text-3xl font-700 mb-1">
+            <h1 className="font-display text-2xl sm:text-3xl font-700 mb-1">
               {session.title}
             </h1>
             <p className="text-slate-400 text-sm capitalize">
@@ -135,9 +135,9 @@ export default function ResultsPage() {
       </div>
 
       {/* Score breakdown */}
-      <div className="grid grid-cols-4 gap-4">
-        <div className="card col-span-1 flex items-center justify-center py-8">
-          <div className="flex flex-col items-center gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
+        <div className="card lg:col-span-1 flex items-center justify-center py-8">
+          <div className="flex flex-row flex-wrap justify-center lg:flex-col items-center gap-6">
             <ScoreRing score={session.technical_score ?? 0} label="Technical" />
             <ScoreRing
               score={session.communication_score ?? 0}
@@ -150,7 +150,7 @@ export default function ResultsPage() {
           </div>
         </div>
 
-        <div className="card col-span-3">
+        <div className="card lg:col-span-3 min-w-0">
           <h3 className="font-display font-700 mb-4">Performance Radar</h3>
           <ResponsiveContainer width="100%" height={220}>
             <RadarChart data={radarData}>
@@ -261,7 +261,7 @@ export default function ResultsPage() {
                       </div>
                     )}
 
-                    <div className="grid grid-cols-4 gap-2 mb-3">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
                       {[
                         ["Relevance", answer.relevance_score],
                         ["Completeness", answer.completeness_score],
@@ -288,7 +288,7 @@ export default function ResultsPage() {
                       </p>
                     )}
 
-                    <div className="flex gap-4 mt-3">
+                    <div className="flex flex-wrap gap-4 mt-3">
                       {answer.keywords_mentioned?.length > 0 && (
                         <div className="flex flex-wrap gap-1">
                           {answer.keywords_mentioned.map((k: string) => (
@@ -323,7 +323,7 @@ export default function ResultsPage() {
       </div>
 
       {/* CTA */}
-      <div className="flex gap-4">
+      <div className="flex flex-wrap gap-4">
         <Link
           to="/interview/new"
           className="btn-primary flex items-center gap-2"

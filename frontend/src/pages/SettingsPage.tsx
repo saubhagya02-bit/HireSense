@@ -137,7 +137,7 @@ export default function SettingsPage() {
     .slice(0, 2);
 
   return (
-    <div className="min-h-screen bg-ink-950 p-8 max-w-3xl mx-auto">
+    <div className="min-h-screen bg-ink-950 p-4 sm:p-6 lg:p-8 max-w-3xl mx-auto">
       {/* HEADER */}
       <div className="flex items-center gap-4 mb-8">
         <button
@@ -155,9 +155,9 @@ export default function SettingsPage() {
         </div>
       </div>
 
-      <div className="flex gap-6">
+      <div className="flex flex-col md:flex-row gap-6">
         {/* SIDEBAR */}
-        <div className="w-44 space-y-1">
+        <div className="flex gap-1 overflow-x-auto md:block md:w-44 md:space-y-1">
           {[
             { id: "profile", icon: User, label: "Profile" },
             { id: "security", icon: ShieldCheck, label: "Security" },
@@ -167,7 +167,7 @@ export default function SettingsPage() {
               key={id}
               onClick={() => setActiveTab(id as Tab)}
               className={clsx(
-                "w-full flex items-center gap-2 px-3 py-2 rounded-xl text-sm border transition-colors",
+                "flex-shrink-0 md:w-full flex items-center gap-2 px-3 py-2 rounded-xl text-sm border transition-colors",
                 activeTab === id
                   ? "bg-volt/15 text-volt-light border-volt/30"
                   : "text-slate-400 hover:text-white hover:bg-white/5 border-transparent",
@@ -180,7 +180,7 @@ export default function SettingsPage() {
         </div>
 
         {/* CONTENT */}
-        <div className="flex-1">
+        <div className="flex-1 min-w-0">
           {/* PROFILE */}
           {activeTab === "profile" && (
             <div className="bg-ink-800 border border-white/10 rounded-2xl p-6 shadow-xl text-white space-y-4">
