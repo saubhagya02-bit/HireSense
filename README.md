@@ -91,46 +91,6 @@
 
 ---
 
-## 🚀 Quick Start
-
-### Prerequisites
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-- A free **Groq API key** from [console.groq.com](https://console.groq.com)
-
-### 1. Clone the repository
-```bash
-git clone https://github.com/yourusername/hiresense.git
-cd hiresense
-```
-
-### 2. Configure environment
-```bash
-cp .env.example .env
-```
-
-Open `.env` and set your Groq API key:
-```env
-GROQ_API_KEY=gsk_your_key_here
-```
-
-### 3. Launch with Docker
-```bash
-docker compose up --build
-```
-
-First build takes ~3–5 minutes. After that:
-
-| Service | URL |
-|---------|-----|
-| 🌐 Frontend | http://localhost:3000 |
-| 📡 Backend API | http://localhost:8000 |
-| 📖 API Docs (Swagger) | http://localhost:8000/docs |
-| 🗄️ MinIO Console | http://localhost:9001 |
-
-### 4. Register and start practicing!
-
----
-
 ## 📁 Project Structure
 
 ```
@@ -279,68 +239,6 @@ Full interactive docs available at **http://localhost:8000/docs**
 
 ---
 
-## 🧑‍💻 Development
-
-### Run backend locally
-```bash
-cd backend
-pip install -r requirements.txt
-uvicorn app.main:app --reload
-```
-
-### Run frontend locally
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-### Rebuild after code changes
-```bash
-docker compose up --build -d
-```
-
-### View logs
-```bash
-# All services
-docker compose logs --follow
-
-# Specific service
-docker compose logs backend --follow
-docker compose logs frontend --follow
-```
-
-### Access database
-```bash
-docker compose exec postgres psql -U interview_user -d interview_db
-```
-
----
-
-## 🗺️ Roadmap
-
-- [ ] OpenAI Whisper integration for audio transcription
-- [ ] Video recording + facial expression analysis
-- [ ] Interview scheduling and calendar integration
-- [ ] Company-specific question banks
-- [ ] Peer review and mock interview matching
-- [ ] Mobile app (React Native)
-- [ ] Export reports as PDF
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
----
-
 ## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
@@ -352,9 +250,3 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 **Ushani Saubhagya** - Software Engineering Student
 
 ---
-
-<div align="center">
-
-**[⭐ Star this repo if you found it helpful!](https://github.com/yourusername/hiresense)**
-
-</div>
